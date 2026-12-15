@@ -1,0 +1,3 @@
+# Paquetes armados: se generan con «npm run package» y se suben a mano al Marketplace
+*.vsix
+node_modules/

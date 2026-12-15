@@ -1,0 +1,12 @@
+{
+  // F5 abre una segunda ventana de VS Code con IMP SKINS tal como está en esta carpeta.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Probar IMP SKINS",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}"]
+    }
+  ]
+}

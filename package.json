@@ -1,0 +1,125 @@
+{
+  "name": "imp-skins",
+  "displayName": "IMP SKINS",
+  "description": "Skins 8-bit para VS Code: aplica, crea y comparte temas con tus amigos desde un panel lateral. Incluye Unidad-06 (azul y naranjo) y una fuente pixel.",
+  "version": "1.0.1",
+  "publisher": "c1b3r0y",
+  "license": "MIT",
+  "icon": "media/logo.png",
+  "galleryBanner": {
+    "color": "#0b1638",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "8-bit",
+    "pixel",
+    "retro",
+    "theme",
+    "skin",
+    "tema"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Unidad-06 8-bit",
+        "uiTheme": "vs-dark",
+        "path": "./themes/unidad-06-8bit-color-theme.json"
+      },
+      {
+        "label": "IMP SKINS: Personalizado Oscuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/imp-skins-oscuro-color-theme.json"
+      },
+      {
+        "label": "IMP SKINS: Personalizado Claro",
+        "uiTheme": "vs",
+        "path": "./themes/imp-skins-claro-color-theme.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "impSkins",
+          "title": "IMP SKINS",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "impSkins": [
+        {
+          "type": "webview",
+          "id": "impSkins.gallery",
+          "name": "Skins"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "impSkins.import",
+        "title": "Importar skin",
+        "category": "IMP SKINS",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "impSkins.restore",
+        "title": "Volver a mi tema anterior",
+        "category": "IMP SKINS",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "impSkins.installFont",
+        "title": "Instalar fuente pixel",
+        "category": "IMP SKINS"
+      },
+      {
+        "command": "impSkins.toggleRetro",
+        "title": "Activar/desactivar modo retro",
+        "category": "IMP SKINS"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "impSkins.import",
+          "when": "view == impSkins.gallery",
+          "group": "navigation@1"
+        },
+        {
+          "command": "impSkins.restore",
+          "when": "view == impSkins.gallery",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "IMP SKINS",
+      "properties": {
+        "impSkins.galleryUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Dirección `https://` de un archivo JSON con skins para compartir en grupo (por ejemplo, el enlace *Raw* de un `gallery.json` en GitHub). Formato: `{ \"skins\": [ ... ] }`."
+        },
+        "impSkins.retroFontSize": {
+          "type": "number",
+          "default": 11,
+          "enum": [11, 13, 14, 16, 22],
+          "description": "Tamaño de la fuente pixel en modo retro. 11 y 22 se ven pixel perfecto."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "package": "node scripts/build.js && npx --yes @vscode/vsce package --allow-missing-repository"
+  }
+}

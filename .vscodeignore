@@ -1,0 +1,8 @@
+scripts/**
+gallery-example.json
+*.vsix
+.vscode/**
+.git/**
+**/*.map
+COMO_COLABORAR.md
+.gitignore

@@ -1,0 +1,88 @@
+{
+  "skins": [
+    {
+      "impSkin": 1,
+      "name": "Unidad-06",
+      "author": "IMP SKINS",
+      "dark": true,
+      "palette": {
+        "bg": "#0b1638",
+        "bgDeep": "#060c22",
+        "surface": "#12225a",
+        "primary": "#2f6bff",
+        "accent": "#ff7b1c",
+        "text": "#e8eeff",
+        "muted": "#5d6fa3",
+        "keyword": "#ff7b1c",
+        "func": "#4fd6ff",
+        "string": "#ffb380",
+        "number": "#ffd23f",
+        "ok": "#57f287",
+        "error": "#ff3d3d"
+      }
+    },
+    {
+      "impSkin": 1,
+      "name": "Arena Momia",
+      "author": "IMP SKINS",
+      "dark": true,
+      "palette": {
+        "bg": "#1e1710",
+        "bgDeep": "#140f0a",
+        "surface": "#2e2317",
+        "primary": "#2fb5a5",
+        "accent": "#e8b44a",
+        "text": "#f2e6cc",
+        "muted": "#8a7a5c",
+        "keyword": "#e8b44a",
+        "func": "#4fd1c5",
+        "string": "#c9e08a",
+        "number": "#ff8f5a",
+        "ok": "#9be07a",
+        "error": "#ff5a4a"
+      }
+    },
+    {
+      "impSkin": 1,
+      "name": "Fósforo Verde",
+      "author": "IMP SKINS",
+      "dark": true,
+      "palette": {
+        "bg": "#061a0d",
+        "bgDeep": "#031008",
+        "surface": "#0b2a15",
+        "primary": "#1f9e4a",
+        "accent": "#39ff7a",
+        "text": "#b8ffcc",
+        "muted": "#3f7a52",
+        "keyword": "#39ff7a",
+        "func": "#a8ff60",
+        "string": "#e0ff9a",
+        "number": "#ffe066",
+        "ok": "#39ff7a",
+        "error": "#ff5555"
+      }
+    },
+    {
+      "impSkin": 1,
+      "name": "Papel Retro",
+      "author": "IMP SKINS",
+      "dark": false,
+      "palette": {
+        "bg": "#f3ead7",
+        "bgDeep": "#e6d9bd",
+        "surface": "#fbf5e8",
+        "primary": "#2f5bd3",
+        "accent": "#e0601b",
+        "text": "#2a2233",
+        "muted": "#8b7f6a",
+        "keyword": "#c2410c",
+        "func": "#1d5fd1",
+        "string": "#2f7d32",
+        "number": "#a3239a",
+        "ok": "#2f7d32",
+        "error": "#c62828"
+      }
+    }
+  ]
+}
