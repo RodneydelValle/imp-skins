@@ -5,6 +5,10 @@
   "version": "1.0.1",
   "publisher": "c1b3r0y",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RodneydelValle/imp-skins.git"
+  },
   "icon": "media/logo.png",
   "galleryBanner": {
     "color": "#0b1638",
