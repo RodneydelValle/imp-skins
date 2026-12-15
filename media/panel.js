@@ -138,8 +138,18 @@
   let lampara = null;
   let tamElegido = null;   // el tamaño que muestra la lámpara (si el modo retro está apagado, aún no se guarda)
   let tamEtiqueta = null;
-  let tamEnvio = 0;        // espera breve antes de aplicar, para no reescribir los ajustes en cada paso del arrastre
+  let tamEnvio = 0;        // con las flechas: espera breve antes de aplicar, para no reescribir los ajustes en cada paso
+  let tamEsperado = null;  // tamaño enviado que la extensión todavía no confirma
+  let renderPendiente = false;
   const tamTexto = n => n + ' px' + (n % 11 === 0 ? ' · pixel perfecto' : '');
+
+  function enviarTam() {
+    clearTimeout(tamEnvio);
+    tamEnvio = 0;
+    if (!S.retro || tamElegido === S.retroSize) return;
+    tamEsperado = tamElegido;
+    send('retro', { on: true, size: tamElegido });
+  }
 
   function aHex(c) {
     let m = /^#([0-9a-f]{3})$/i.exec(c);
@@ -171,7 +181,12 @@
     const sizes = S.retroSizes;
     const niveles = sizes.map((_, i) => (i + 1) / sizes.length);   // 11 px ya lleva agua: nunca queda vacía
     const nivelDe = n => niveles[Math.max(0, sizes.indexOf(n))];
-    if (tamElegido == null || (S.retro && !tamEnvio)) tamElegido = S.retroSize;
+    if (!S.retro) tamEsperado = null;
+    if (tamElegido == null) tamElegido = S.retroSize;
+    else if (S.retro && !tamEnvio) {
+      // Mientras la extensión no confirme el tamaño enviado, no se hace caso a un estado con el tamaño viejo.
+      if (tamEsperado == null || S.retroSize === tamEsperado) { tamEsperado = null; tamElegido = S.retroSize; }
+    }
     if (!lampara) {
       lampara = ImpLampara.crear({
         paleta: paletaActual(),
@@ -180,9 +195,13 @@
         alCambiar: n => {
           tamElegido = sizes[niveles.indexOf(n)];
           if (tamEtiqueta) tamEtiqueta.textContent = tamTexto(tamElegido);
-          if (!S.retro) return;
+          if (lampara.arrastrando || !S.retro) return;   // al arrastrar se aplica al soltar
           clearTimeout(tamEnvio);
-          tamEnvio = setTimeout(() => { tamEnvio = 0; send('retro', { on: true, size: tamElegido }); }, 400);
+          tamEnvio = setTimeout(enviarTam, 400);
+        },
+        alSoltar: () => {
+          enviarTam();
+          if (renderPendiente) { renderPendiente = false; render(); }
         },
       });
       lampara.el.setAttribute('aria-label', 'Tamaño de la letra pixel');
@@ -229,6 +248,9 @@
   function render() {
     const app = document.getElementById('app');
     if (!S) { app.replaceChildren(h('p', { class: 'hint' }, 'Cargando…')); return; }
+    // Rehacer el panel a mitad de un arrastre le quitaría la lámpara al mouse: se espera a que suelte.
+    if (lampara && lampara.arrastrando) { renderPendiente = true; return; }
+    const lamparaConFoco = lampara && document.activeElement === lampara.el;
     const scroll = window.scrollY;
     app.replaceChildren(...[
       h('header', null,
@@ -245,6 +267,7 @@
       h('footer', null, 'Comparte con CÓDIGO (para el chat) o ARCHIVO. Tus amigos usan IMPORTAR.'),
     ].filter(Boolean));
     window.scrollTo(0, scroll);
+    if (lamparaConFoco) lampara.el.focus({ preventScroll: true });
   }
 
   window.addEventListener('message', e => {

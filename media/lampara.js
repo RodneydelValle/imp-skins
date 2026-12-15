@@ -1,7 +1,8 @@
 // Lámpara de agua con burbujas, en pixel art, que sirve de barra de porcentaje
 // o de deslizador. Se dibuja en un <canvas> con los colores de la skin.
 //
-//   const l = ImpLampara.crear({ paleta, nivel: 0.42, orientacion: 'horizontal', alCambiar: n => ... });
+//   const l = ImpLampara.crear({ paleta, nivel: 0.42, orientacion: 'horizontal', alCambiar: n => ..., alSoltar: n => ... });
+//   alCambiar avisa cada paso (arrastre o flechas); alSoltar, una vez al terminar de arrastrar.
 //   contenedor.append(l.el);
 //   l.ponerNivel(0.8); l.ponerPaleta(otra); l.destruir();
 //
@@ -62,6 +63,7 @@
     let anterior = 0;
     let rafId = 0;
     let vivo = true;
+    let arrastrando = false;
 
     // ---------- tamaño: siempre píxeles enteros ----------
     function medir() {
@@ -213,12 +215,20 @@
       canvas.style.cursor = horizontal ? 'ew-resize' : 'ns-resize';
       canvas.style.touchAction = 'none';
       canvas.addEventListener('pointerdown', ev => {
+        if (ev.button !== 0 || arrastrando) return;
+        arrastrando = true;
         canvas.setPointerCapture(ev.pointerId);
         cambiar(nivelDesde(ev));
-        const mover = e => cambiar(nivelDesde(e));
-        const soltar = () => { canvas.removeEventListener('pointermove', mover); canvas.removeEventListener('pointerup', soltar); };
-        canvas.addEventListener('pointermove', mover);
-        canvas.addEventListener('pointerup', soltar);
+        // Sin botón apretado no se arrastra: si se perdió el «soltar», se termina aquí.
+        const mover = e => { if (e.buttons === 0) soltar(); else cambiar(nivelDesde(e)); };
+        const soltar = () => {
+          if (!arrastrando) return;
+          arrastrando = false;
+          for (const [tipo, f] of eventos) canvas.removeEventListener(tipo, f);
+          if (o.alSoltar) o.alSoltar(objetivo);
+        };
+        const eventos = [['pointermove', mover], ['pointerup', soltar], ['pointercancel', soltar], ['lostpointercapture', soltar]];
+        for (const [tipo, f] of eventos) canvas.addEventListener(tipo, f);
       });
       canvas.addEventListener('keydown', ev => {
         const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[ev.key];
@@ -237,6 +247,7 @@
       ponerNivel(n) { objetivo = clamp01(n); canvas.setAttribute('aria-valuenow', String(Math.round(objetivo * 100))); },
       ponerPaleta(p) { C = colores(p); },
       get nivel() { return objetivo; },
+      get arrastrando() { return arrastrando; },
       destruir() { vivo = false; global.cancelAnimationFrame(rafId); },
     };
   }
