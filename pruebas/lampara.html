@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>IMP SKINS · prueba de la lámpara de agua</title>
+<style>
+  @font-face { font-family: 'PX'; src: url('../fonts/DepartureMono-Regular.woff2') format('woff2'); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px; font: 11px/1.6 'PX', Consolas, monospace;
+    -webkit-font-smoothing: none; display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start;
+  }
+  .barra { width: 260px; padding: 12px 14px; border: 2px solid; }
+  h2 { font-size: 11px; font-weight: normal; margin: 0 0 10px; padding-bottom: 3px; border-bottom: 2px solid; }
+  .fila { display: flex; justify-content: space-between; margin-top: 12px; }
+  .lamp { margin-top: 4px; }
+  .skins button {
+    font: inherit; margin: 0 6px 6px 0; padding: 4px 8px; border: 2px solid; cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0,0,0,.55);
+  }
+  .verticales { display: flex; gap: 18px; align-items: flex-end; margin-top: 8px; }
+  .verticales div { text-align: center; }
+  p { margin: 6px 0 0; opacity: .8; }
+</style>
+</head>
+<body>
+
+<div class="barra" id="lateral">
+  <h2>▸ COMO EN TU CAPTURA</h2>
+  <div class="fila"><span>Sesión</span><span>42%</span></div>
+  <div class="lamp" id="l42"></div>
+  <div class="fila"><span>Semanal</span><span>0%</span></div>
+  <div class="lamp" id="l0"></div>
+
+  <h2 style="margin-top:22px">▸ PARA ARRASTRAR</h2>
+  <div class="fila"><span>Arrástrala o usa las flechas</span><span id="pct">65%</span></div>
+  <div class="lamp" id="lmov"></div>
+</div>
+
+<div class="barra" id="pie">
+  <h2>▸ DE PIE</h2>
+  <div class="verticales" id="verticales"></div>
+  <p>La misma lámpara, parada.</p>
+</div>
+
+<div class="barra" id="cambiar">
+  <h2>▸ CAMBIAR DE SKIN</h2>
+  <div class="skins" id="skins"></div>
+  <p>Los colores salen de la skin activa.</p>
+</div>
+
+<script src="../media/lampara.js"></script>
+<script>
+  // Paletas copiadas de lib/skins.js (esta página es solo para mirar).
+  const SKINS = {
+    'Unidad-06': { bg: '#0b1638', bgDeep: '#060c22', surface: '#12225a', primary: '#2f6bff', accent: '#ff7b1c', text: '#e8eeff', muted: '#5d6fa3' },
+    'Arena Momia': { bg: '#1e1710', bgDeep: '#140f0a', surface: '#2e2317', primary: '#2fb5a5', accent: '#e8b44a', text: '#f2e6cc', muted: '#8a7a5c' },
+    'Fósforo Verde': { bg: '#061a0d', bgDeep: '#031008', surface: '#0b2a15', primary: '#1f9e4a', accent: '#39ff7a', text: '#b8ffcc', muted: '#3f7a52' },
+    'Papel Retro': { bg: '#f3ead7', bgDeep: '#e6d9bd', surface: '#fbf5e8', primary: '#2f5bd3', accent: '#e0601b', text: '#2a2233', muted: '#8b7f6a' },
+  };
+  let paleta = SKINS['Unidad-06'];
+  const lamparas = [];
+  const poner = (id, op) => { const l = ImpLampara.crear(Object.assign({ paleta }, op)); document.getElementById(id).append(l.el); lamparas.push(l); return l; };
+
+  poner('l42', { nivel: 0.42 });
+  poner('l0', { nivel: 0 });
+  poner('lmov', { nivel: 0.65, alCambiar: n => { document.getElementById('pct').textContent = Math.round(n * 100) + '%'; } });
+  [0.25, 0.6, 0.95].forEach(n => {
+    const caja = document.createElement('div');
+    const l = ImpLampara.crear({ paleta, nivel: n, orientacion: 'vertical', largo: 40 });
+    lamparas.push(l);
+    caja.append(l.el, Math.round(n * 100) + '%');
+    document.getElementById('verticales').append(caja);
+  });
+
+  function aplicar(nombre) {
+    paleta = SKINS[nombre];
+    lamparas.forEach(l => l.ponerPaleta(paleta));
+    document.body.style.background = paleta.bgDeep;
+    document.body.style.color = paleta.text;
+    document.querySelectorAll('.barra').forEach(b => { b.style.background = paleta.bg; b.style.borderColor = paleta.primary; });
+    document.querySelectorAll('h2').forEach(h => { h.style.color = paleta.accent; h.style.borderColor = paleta.primary; });
+    document.querySelectorAll('.skins button').forEach(b => {
+      const activo = b.textContent === nombre;
+      b.style.background = activo ? paleta.accent : paleta.surface;
+      b.style.color = activo ? paleta.bgDeep : paleta.text;
+      b.style.borderColor = paleta.primary;
+    });
+  }
+  Object.keys(SKINS).forEach(n => {
+    const b = document.createElement('button');
+    b.textContent = n;
+    b.onclick = () => aplicar(n);
+    document.getElementById('skins').append(b);
+  });
+  aplicar(new URLSearchParams(location.search).get('skin') || 'Unidad-06');
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   "name": "imp-skins",
   "displayName": "IMP SKINS",
   "description": "Skins 8-bit para VS Code: aplica, crea y comparte temas con tus amigos desde un panel lateral. Incluye Unidad-06 (azul y naranjo) y una fuente pixel.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "c1b3r0y",
   "license": "MIT",
   "repository": {

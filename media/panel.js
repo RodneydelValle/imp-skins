@@ -133,22 +133,78 @@
         btn('CANCELAR', () => { draft = null; saveDraft(); render(); }, 'sec')));
   }
 
+  // ---------- lámpara de agua para el tamaño de la letra ----------
+  // Se crea una sola vez: render() rehace el panel entero y la animación no debe reiniciarse.
+  let lampara = null;
+  let tamElegido = null;   // el tamaño que muestra la lámpara (si el modo retro está apagado, aún no se guarda)
+  let tamEtiqueta = null;
+  let tamEnvio = 0;        // espera breve antes de aplicar, para no reescribir los ajustes en cada paso del arrastre
+  const tamTexto = n => n + ' px' + (n % 11 === 0 ? ' · pixel perfecto' : '');
+
+  function aHex(c) {
+    let m = /^#([0-9a-f]{3})$/i.exec(c);
+    if (m) return '#' + m[1].split('').map(x => x + x).join('');
+    m = /^#([0-9a-f]{6})/i.exec(c);
+    if (m) return '#' + m[1];
+    m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/i.exec(c);
+    if (m) return '#' + [m[1], m[2], m[3]].map(v => Number(v).toString(16).padStart(2, '0')).join('');
+    return null;
+  }
+  // Colores de la skin activa; con un tema que no es de IMP SKINS, los de VS Code.
+  function paletaActual() {
+    const activa = S.skins.find(s => s.id === S.activeId);
+    if (activa) return activa.palette;
+    const base = (S.skins[0] || {}).palette || {};
+    const css = getComputedStyle(document.documentElement);
+    const leer = (v, def) => aHex(css.getPropertyValue(v).trim()) || def;
+    return Object.assign({}, base, {
+      bg: leer('--vscode-sideBar-background', base.bg),
+      bgDeep: leer('--vscode-activityBar-background', base.bgDeep),
+      primary: leer('--vscode-button-background', base.primary),
+      accent: leer('--vscode-focusBorder', base.accent),
+      text: leer('--vscode-foreground', base.text),
+      muted: leer('--vscode-descriptionForeground', base.muted),
+    });
+  }
+
+  function lamparaTamano() {
+    const sizes = S.retroSizes;
+    const niveles = sizes.map((_, i) => (i + 1) / sizes.length);   // 11 px ya lleva agua: nunca queda vacía
+    const nivelDe = n => niveles[Math.max(0, sizes.indexOf(n))];
+    if (tamElegido == null || (S.retro && !tamEnvio)) tamElegido = S.retroSize;
+    if (!lampara) {
+      lampara = ImpLampara.crear({
+        paleta: paletaActual(),
+        nivel: nivelDe(tamElegido),
+        niveles,
+        alCambiar: n => {
+          tamElegido = sizes[niveles.indexOf(n)];
+          if (tamEtiqueta) tamEtiqueta.textContent = tamTexto(tamElegido);
+          if (!S.retro) return;
+          clearTimeout(tamEnvio);
+          tamEnvio = setTimeout(() => { tamEnvio = 0; send('retro', { on: true, size: tamElegido }); }, 400);
+        },
+      });
+      lampara.el.setAttribute('aria-label', 'Tamaño de la letra pixel');
+      lampara.el.title = 'Arrastra el agua o usa las flechas';
+    } else {
+      lampara.ponerPaleta(paletaActual());
+      if (!tamEnvio) lampara.ponerNivel(nivelDe(tamElegido));
+    }
+    return lampara.el;
+  }
+
   function retro() {
-    const sizeSel = h('select', { class: 'px-select' },
-      S.retroSizes.map(n => {
-        const o = h('option', { value: String(n) }, n + ' px' + (n % 11 === 0 ? ' · pixel perfecto' : ''));
-        if (n === S.retroSize) o.selected = true;
-        return o;
-      }));
-    sizeSel.addEventListener('change', () => { if (S.retro) send('retro', { on: true, size: Number(sizeSel.value) }); else S.retroSize = Number(sizeSel.value); });
+    const lamp = lamparaTamano();
     return section('MODO RETRO',
       h('p', { class: 'hint' }, 'Fuente pixel en el editor, la terminal y las ventanas de chat (como Claude), cursor de bloque y minimapa en bloques.'),
       h('p', { class: 'status' }, 'Fuente pixel: ', S.fontInstalled ? h('b', { class: 'ok' }, 'instalada ✔') : h('b', { class: 'warn' }, 'no instalada')),
-      h('div', { class: 'field' }, h('span', null, 'Tamaño'), sizeSel),
+      h('div', { class: 'field-size' }, h('span', null, 'Tamaño'), (tamEtiqueta = h('b', null, tamTexto(tamElegido)))),
+      h('div', { class: 'lamp-wrap' }, lamp),
       h('div', { class: 'row' },
         S.retro
           ? btn('DESACTIVAR', () => send('retro', { on: false }), 'sec')
-          : btn('ACTIVAR', () => send('retro', { on: true, size: Number(sizeSel.value) })),
+          : btn('ACTIVAR', () => send('retro', { on: true, size: tamElegido })),
         S.fontInstalled ? null : btn('INSTALAR FUENTE', () => send('installFont'), 'sec')));
   }
 

@@ -149,3 +149,8 @@ input[type='color']::-webkit-color-swatch { border: none; }
 .warn { color: var(--vscode-editorWarning-foreground, #cc3); font-weight: normal; }
 
 footer { margin-top: 16px; opacity: 0.6; }
+
+/* lámpara de agua del tamaño de letra */
+.field-size { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 2px; }
+.lamp-wrap { margin: 0 0 10px; }
+.lamp-wrap canvas:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }

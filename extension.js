@@ -380,6 +380,7 @@ class ImpSkins {
     const nonce = crypto.randomBytes(16).toString('base64');
     const css = webview.asWebviewUri(vscode.Uri.joinPath(media, 'panel.css'));
     const js = webview.asWebviewUri(vscode.Uri.joinPath(media, 'panel.js'));
+    const lamp = webview.asWebviewUri(vscode.Uri.joinPath(media, 'lampara.js'));
     const font = webview.asWebviewUri(vscode.Uri.joinPath(fonts, 'DepartureMono-Regular.woff2'));
     const csp = [
       "default-src 'none'",
@@ -400,6 +401,7 @@ class ImpSkins {
 </head>
 <body>
 <div id="app"></div>
+<script nonce="${nonce}" src="${lamp}"></script>
 <script nonce="${nonce}" src="${js}"></script>
 </body>
 </html>`;

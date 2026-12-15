@@ -6,7 +6,7 @@ Skins 8-bit para VS Code, con un panel propio en la barra izquierda. Ahí aplica
 
 - **Unidad-06**: azul marino con naranjo, barra de estado naranja y cursor de bloque.
 - **Arena Momia**, **Fósforo Verde** y **Papel Retro** (clara).
-- **Modo retro**: fuente pixel *Departure Mono* en el editor, la terminal y las ventanas de chat (Claude Code, Copilot), cursor de bloque y minimapa en bloques.
+- **Modo retro**: fuente pixel *Departure Mono* en el editor, la terminal y las ventanas de chat (Claude Code, Copilot), cursor de bloque y minimapa en bloques. El tamaño de la letra se elige con una lámpara de agua con burbujas.
 - **Editor de skins**: 13 colores con vista previa en vivo.
 - **Compartir**: como código para pegar en un chat o como archivo `.impskin.json`.
 - **Galería online** opcional para un grupo de amigos.
@@ -32,7 +32,7 @@ Después verás el ícono de la paleta en la barra izquierda.
 
 ### Modo retro
 
-Pulsa **INSTALAR FUENTE** y después **ACTIVAR**. Tras instalar la fuente, cierra VS Code por completo y vuelve a abrirlo. Los tamaños 11 y 22 se ven pixel perfecto.
+Pulsa **INSTALAR FUENTE** y después **ACTIVAR**. Tras instalar la fuente, cierra VS Code por completo y vuelve a abrirlo. Para cambiar el tamaño, arrastra el agua de la lámpara o usa las flechas. Los tamaños 11 y 22 se ven pixel perfecto.
 
 ## Compartir skins
 

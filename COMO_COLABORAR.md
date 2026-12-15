@@ -57,6 +57,7 @@ Una skin son 13 colores. Las que vienen con la extensión están en la lista `PR
 | `lib/skins.js` | Las skins incluidas y cómo una paleta se convierte en un tema completo |
 | `extension.js` | Comandos, aplicar skins, importar, compartir, galería y modo retro |
 | `media/panel.js` y `media/panel.css` | El panel lateral: botones, tarjetas y editor de colores |
+| `media/lampara.js` | La lámpara de agua con burbujas (tamaño de letra del modo retro). Para mirarla suelta, abre `pruebas/lampara.html` en el navegador |
 | `package.json` | Lo que VS Code ve: nombre, temas, comandos y ajustes |
 | `scripts/build.js` | Genera `themes/*.json`, `media/icon.svg` y `media/logo.png` |
 

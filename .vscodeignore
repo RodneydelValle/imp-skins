@@ -6,3 +6,4 @@ gallery-example.json
 **/*.map
 COMO_COLABORAR.md
 .gitignore
+pruebas/**
